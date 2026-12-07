@@ -2,6 +2,7 @@ import 'package:cycle_it/bindings/add_edit_item_binding.dart';
 import 'package:cycle_it/bindings/home_binding.dart';
 import 'package:cycle_it/bindings/settings_binding.dart';
 import 'package:cycle_it/controllers/language_controller.dart';
+import 'package:cycle_it/controllers/item_list_order_controller.dart';
 import 'package:cycle_it/controllers/theme_controller.dart';
 import 'package:cycle_it/services/item_service.dart';
 import 'package:cycle_it/services/notification_service.dart';
@@ -76,6 +77,8 @@ void main() async {
   // 确保 ThemeController 完成了异步主题加载
   final themeController = Get.find<ThemeController>();
   await themeController.themeInitializationFuture;
+  final itemListOrderController = Get.find<ItemListOrderController>();
+  await itemListOrderController.initializationFuture;
 
   // -------------------- 仅测试用 --------------------
   // 使用/lib/test/mock_data.dart中的数据初始化数据库数据，需要在热重启后生效
