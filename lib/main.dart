@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:cycle_it/bindings/add_edit_item_binding.dart';
 import 'package:cycle_it/bindings/home_binding.dart';
 import 'package:cycle_it/bindings/settings_binding.dart';
@@ -19,9 +21,39 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:get/get.dart';
+import 'package:screen_retriever/screen_retriever.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:window_manager/window_manager.dart';
+
+const _windowWidthKey = 'desktopWindowWidth';
+const _windowHeightKey = 'desktopWindowHeight';
+
+class _WindowSizePersistence with WindowListener {
+  _WindowSizePersistence(this._preferences);
+
+  final SharedPreferences _preferences;
+
+  @override
+  void onWindowResized() => _saveWindowSize();
+
+  @override
+  void onWindowClose() => _saveWindowSize();
+
+  Future<void> _saveWindowSize() async {
+    if (await windowManager.isMaximized() ||
+        await windowManager.isFullScreen()) {
+      return;
+    }
+
+    final size = await windowManager.getSize();
+    if (size.width <= 0 || size.height <= 0) return;
+
+    await _preferences.setDouble(_windowWidthKey, size.width);
+    await _preferences.setDouble(_windowHeightKey, size.height);
+  }
+}
 
 Future<void> _configureLocalTimeZone() async {
   // 封装时区设置逻辑
@@ -55,14 +87,56 @@ void main() async {
   if (GetPlatform.isWindows || GetPlatform.isLinux || GetPlatform.isMacOS) {
     await windowManager.ensureInitialized();
 
+    final isSizePersistenceSupported =
+        GetPlatform.isWindows || GetPlatform.isMacOS;
+    final SharedPreferences? windowPreferences =
+        isSizePersistenceSupported
+            ? await SharedPreferences.getInstance()
+            : null;
+    Size? restoredWindowSize;
+    Size minimumWindowSize = const Size(320, 300);
+
+    if (windowPreferences != null) {
+      final savedWidth = windowPreferences.getDouble(_windowWidthKey);
+      final savedHeight = windowPreferences.getDouble(_windowHeightKey);
+      if (savedWidth != null && savedHeight != null) {
+        try {
+          final display = await screenRetriever.getPrimaryDisplay();
+          final availableSize = display.visibleSize ?? display.size;
+          if (availableSize.width > 0 && availableSize.height > 0) {
+            minimumWindowSize = Size(
+              math.min(320.0, availableSize.width),
+              math.min(300.0, availableSize.height),
+            );
+            restoredWindowSize = Size(
+              savedWidth
+                  .clamp(minimumWindowSize.width, availableSize.width)
+                  .toDouble(),
+              savedHeight
+                  .clamp(minimumWindowSize.height, availableSize.height)
+                  .toDouble(),
+            );
+          }
+        } catch (error) {
+          if (kDebugMode) {
+            print('Could not restore desktop window size: $error');
+          }
+        }
+      }
+    }
+
     WindowOptions windowOptions = WindowOptions(
-      //size: const Size(800, 600),
-      minimumSize: const Size(320, 300),
+      size: restoredWindowSize,
+      minimumSize: minimumWindowSize,
       //center: true,
       title: 'Cycle It',
     );
 
-    windowManager.waitUntilReadyToShow(windowOptions, () async {
+    if (windowPreferences != null) {
+      windowManager.addListener(_WindowSizePersistence(windowPreferences));
+    }
+
+    await windowManager.waitUntilReadyToShow(windowOptions, () async {
       await windowManager.show();
       await windowManager.focus();
     });

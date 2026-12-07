@@ -57,6 +57,7 @@ dependencies:
 
   # 调整桌面窗口
   window_manager: ^0.5.1
+  screen_retriever: ^0.2.1
 
   # 数据表格
   data_table_2: ^2.6.0
