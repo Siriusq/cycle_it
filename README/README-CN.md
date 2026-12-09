@@ -43,22 +43,24 @@
 
 ## 📦 安装说明
 ### Android
-下载并安装 [Cycle.It.1.0.3.apk](https://github.com/Siriusq/cycle_it/releases/download/1.0.3/Cycle.It.1.0.3.apk)。
+下载并安装 [Cycle.It.1.0.4.v8a.apk](https://github.com/Siriusq/cycle_it/releases/download/1.0.4/Cycle.It.1.0.4.v8a.apk)。
+
+较老的 Android 手机请使用32位的安装包 [Cycle.It.1.0.4.v7a.apk](https://github.com/Siriusq/cycle_it/releases/download/1.0.4/Cycle.It.1.0.4.v7a.apk)。
 
 ### iOS
-由于不打算上架 App Store，仅提供 IPA 包 [Cycle.It.1.0.3](https://github.com/Siriusq/cycle_it/releases/download/1.0.3/Cycle.It.1.0.3.ipa)。
+由于不打算上架 App Store，仅提供 IPA 包 [Cycle.It.1.0.4.ipa](https://github.com/Siriusq/cycle_it/releases/download/1.0.4/Cycle.It.1.0.4.ipa)。
 需配合 [AltStore](https://altstore.io/) 进行自签名侧载，详见 [AltStore 文档](https://faq.altstore.io/)。
 
 ### Windows
-**由于内存价格上涨过于疯狂，我买不起新的 PC，目前仅有一台 MacBook，无法进行 Windows 平台测试，所以 Windows 平台在 1.0.2 后将不再提供支持。**
-已上架微软商店，通过商店直接安装。 
+**我的主力电脑从 Windows 切换到了 macOS，无法再进行 Windows 平台的打包与测试，所以 Windows 平台在 1.0.2 后将不再提供支持。**
+1.0.2 已上架微软商店，通过商店直接安装。 
 
 <a href="https://apps.microsoft.com/detail/9p591jqspgcw?referrer=appbadge&mode=direct">
 	<img src="https://get.microsoft.com/images/zh-cn%20dark.svg" width="200"/>
 </a>
 
 ### macOS
-下载并安装 [Cycle.It.1.0.3.dmg](https://github.com/Siriusq/cycle_it/releases/download/1.0.3/Cycle.It.1.0.3.dmg)。
+下载并安装 [Cycle.It.1.0.4.dmg](https://github.com/Siriusq/cycle_it/releases/download/1.0.4/Cycle.It.1.0.4.dmg)。
 
 ### Linux
 **由于核心功能无法实现，Linux 版本将不再更新**
@@ -107,7 +109,7 @@
 - **Windows**
 	- 仅提供 msix 包，因为 exe 格式无法正确管理计划通知，详见 [Windows limitations](https://pub.dev/packages/flutter_local_notifications#windows-limitations)
 - **Android**
-	-  Android 13（API 级别 33）以下可能无法导入/导出数据库，测试环境为 Android 15（API 级别 35）。
+	-  Android 13（API 级别 33）以下可能无法导入/导出数据库，测试环境为 Android 17（API 级别 37）。
 	-  通知功能需要允许应用后台运行，详见 [Scheduled Android notifications](https://pub.dev/packages/flutter_local_notifications#scheduled-android-notifications)。关于不同品牌的安卓手机如何开启应用后台运行，详见 [Don’t kill my app! \| Hey Android vendors, don’t kill my app!](https://dontkillmyapp.com/)
 - **iOS**
 	-  最多仅支持 64 个计划通知（系统限制），详见 [iOS pending notifications limit](https://pub.dev/packages/flutter_local_notifications#ios-pending-notifications-limit)

@@ -45,21 +45,23 @@ It records usage history, tracks recurring cycles, predicts the next due date, a
 
 ## 📦 Installation
 ### Android
-Download and install [Cycle.It.1.0.3.apk](https://github.com/Siriusq/cycle_it/releases/download/1.0.3/Cycle.It.1.0.3.apk).
+Download and install [Cycle.It.1.0.4.v8a.apk](https://github.com/Siriusq/cycle_it/releases/download/1.0.4/Cycle.It.1.0.4.v8a.apk).
+
+For older Android phones, please use the 32-bit installer [Cycle.It.1.0.4.v7a.apk](https://github.com/Siriusq/cycle_it/releases/download/1.0.4/Cycle.It.1.0.4.v7a.apk).
 
 ### iOS
-Not available on the App Store. Instead, download the IPA package [Cycle.It.1.0.3](https://github.com/Siriusq/cycle_it/releases/download/1.0.3/Cycle.It.1.0.3.ipa) and sideload it using [AltStore](https://altstore.io/). See [AltStore FAQ](https://faq.altstore.io/) for setup instructions.
+Not available on the App Store. Instead, download the IPA package [Cycle.It.1.0.4.ipa](https://github.com/Siriusq/cycle_it/releases/download/1.0.4/Cycle.It.1.0.4.ipa) and sideload it using [AltStore](https://altstore.io/). See [AltStore FAQ](https://faq.altstore.io/) for setup instructions.
 
 ### Windows
-**Due to RAMageddon, I can't afford a new PC. Currently, I only have a MacBook, which doesn't allow me to test on the Windows platform, so support for Windows will be discontinued after version 1.0.2.**
-Available on the Microsoft Store, install directly from the store. 
+**I’ve switched my primary computer from Windows to macOS, so I can no longer perform packaging and testing on the Windows platform. As a result, the Windows platform will no longer be supported after version 1.0.2.**
+Version 1.0.2 is now available on the Microsoft Store; install it directly from the Store. 
 
 <a href="https://apps.microsoft.com/detail/9p591jqspgcw?referrer=appbadge&mode=direct">
 	<img src="https://get.microsoft.com/images/en-us%20dark.svg" width="200"/>
 </a>
 
 ### macOS
-Download and install [Cycle.It.1.0.3.dmg](https://github.com/Siriusq/cycle_it/releases/download/1.0.3/Cycle.It.1.0.3.dmg).
+Download and install [Cycle.It.1.0.4.dmg](https://github.com/Siriusq/cycle_it/releases/download/1.0.4/Cycle.It.1.0.4.dmg).
 
 ### Linux
 **Due to system limitations, core functions cannot be implemented, so the Linux version will no longer be updated.**
@@ -110,7 +112,7 @@ In the cycle record table on the item details page, tap the **Actions button** a
 * **Windows**
   * Only MSIX package provided — EXE cannot properly handle scheduled notifications ([details](https://pub.dev/packages/flutter_local_notifications#windows-limitations)).
 * **Android**
-  * Import/export database may not work on Android < 13 (tested on Android 15).
+  * Import/export database may not work on Android < 13 (tested on Android 17).
   * Notification scheduling requires allowing the app to run in the background. See [Scheduled Android notifications](https://pub.dev/packages/flutter_local_notifications#scheduled-android-notifications) and [Don’t Kill My App](https://dontkillmyapp.com/).
 * **iOS**
   * Supports only up to 64 scheduled notifications (system limit). [More info](https://pub.dev/packages/flutter_local_notifications#ios-pending-notifications-limit).
