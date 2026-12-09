@@ -38,37 +38,37 @@ dependencies:
   permission_handler: ^12.0.1
 
   # Cupertino Icons
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^1.0.9
 
   # GetX
   get: ^4.7.2
 
   # Drift 数据库
-  drift: ^2.28.1
-  drift_flutter: ^0.3.0
+  drift: ^2.35.4
+  drift_flutter: ^0.3.1
 
   # SVG 图片
-  flutter_svg: ^2.2.0
+  flutter_svg: ^2.5.1
 
   # 通知管理
-  flutter_local_notifications: ^22.0.1
-  timezone: ^0.11.0
-  flutter_timezone: ^5.1.0
+  flutter_local_notifications: ^22.3.3
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
 
   # 调整桌面窗口
   window_manager: ^0.5.1
   screen_retriever: ^0.2.1
 
   # 数据表格
-  data_table_2: ^2.6.0
+  data_table_2: ^2.8.0
 
-  intl:
+  intl: ^0.20.3
 
   # 颜色选择
-  flex_color_picker: ^3.7.1
+  flex_color_picker: ^3.8.0
 
   # emoji 选择
-  emoji_picker_flutter: ^4.3.0
+  emoji_picker_flutter: ^4.5.4
 
   # 热点日历图
   simple_heatmap_calendar: ^0.4.0
@@ -77,19 +77,19 @@ dependencies:
   material_charts: ^0.0.27
 
   # 永久化数据
-  shared_preferences: ^2.5.3
+  shared_preferences: ^2.5.6
 
   # json 格式主题
-  json_theme_plus: ^7.0.0
+  json_theme_plus: ^7.1.2
 
   # 启动画面
   flutter_native_splash: ^2.4.6
 
   # 中文字体加粗
-  chinese_font_library: ^1.2.0
+  chinese_font_library: ^1.3.0
 
   # 在浏览器中打开URL
-  url_launcher: ^6.3.2
+  url_launcher: ^6.3.3
 
   # 中文按照首字母排序
   string_util_xx: ^0.2.4
@@ -106,7 +106,7 @@ dev_dependencies:
   flutter_lints: ^6.0.0
 
   # Drift DB
-  drift_dev: ^2.28.1
+  drift_dev: ^2.35.3
   build_runner: ^2.7.0
 
   # app icon
